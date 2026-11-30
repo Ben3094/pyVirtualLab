@@ -414,7 +414,7 @@ class Instrument:
 		if self.IsConnected:
 			return self.__resource__.write(command + ((' ' + args) if args != '' else ''))
 		else:
-			raise Exception(f"{self.Id} is not connected")
+			raise Exception(f"{self} is not connected")
 
 	# TODO: Support commmand header check
 	def Query(self, command: str, args:str=''):
@@ -428,7 +428,7 @@ class Instrument:
 				else:
 					raise e
 		else:
-			raise Exception(f"{self.Id} is not connected")
+			raise Exception(f"{self} is not connected")
 
 	def Read(self) -> str:
 		if self.IsConnected:
@@ -440,7 +440,7 @@ class Instrument:
 				else:
 					raise e
 		else:
-			raise Exception(f"{self.Id} is not connected")
+			raise Exception(f"{self} is not connected")
 
 	def __updateId__(self) -> str:
 		if self.IsConnected:
