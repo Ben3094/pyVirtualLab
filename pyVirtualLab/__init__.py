@@ -446,7 +446,7 @@ class Instrument:
 		if self.IsConnected:
 			return self.__resource__.query('*IDN?')
 		else:
-			raise Exception("The instrument is not connected")
+			raise Exception(f"{self} is not connected")
 	
 	OPERATION_COMPLETE_COMMAND:str = '*OPC'
 	BLOCKING_WAIT_COMMAND:str = '*WAI'
@@ -464,15 +464,15 @@ class Instrument:
 	def SelfTest(self):
 		if self.IsConnected:
 			if not bool(int(self.__resource__.query('*TST?'))):
-				raise Exception('Error in the self test')
+				raise Exception(f"Error in the self test for {self}")
 		else:
-			raise Exception("The instrument is not connected")
+			raise Exception(f"{self} is not connected")
 	
 	def Reset(self):
 		if self.IsConnected:
 			self.__resource__.write('*RST')
 		else:
-			raise Exception("The instrument is not connected")
+			raise Exception(f"{self} is not connected")
 	
 	GET_OPTIONS_COMMAND:str = "*OPT"
 	OPTIONS_SEPARATOR:str = ','

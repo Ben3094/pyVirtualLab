@@ -31,7 +31,7 @@ class Output(VirtualInstrument):
 		self.__applySuitedRange__(value, self.Current)
 		self.Write(f"V{self.__outputAddress__}", str(value))
 		if self.Voltage != value:
-			raise Exception("Error while setting voltage")
+			raise Exception(f"Error while setting voltage on {self}")
 		return value
 
 	GET_MEASURED_VOLTAGE_COMMAND_FORMAT:str = "V{0}O"
@@ -57,7 +57,7 @@ class Output(VirtualInstrument):
 		self.__applySuitedRange__(self.Voltage, value)
 		self.Write(f"I{self.__outputAddress__}", str(value))
 		if self.Current != value:
-			raise Exception("Error while setting current")
+			raise Exception(f"Error while setting current on {self}")
 		return value
 
 	GET_MEASURED_CURRENT_COMMAND_FORMAT:str = "I{0}O"
@@ -125,7 +125,7 @@ class Output(VirtualInstrument):
 	def __range__(self, value):
 		self.Write(f"RANGE{self.__outputAddress__}", value.Index)
 		if self.__range__ != value:
-			raise Exception("Error while setting range value")
+			raise Exception(f"Error while setting range value on {self}")
 		return value
 	def __applySuitedRange__(self, suitedVoltage:float, suitedCurrent:float):
 		compatibleVoltageRanges = [range for range in list(RANGES.values()) if range.MaxVoltage > suitedVoltage]

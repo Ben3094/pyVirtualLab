@@ -18,7 +18,7 @@ class AgilentE3642A(Source):
     def HighVoltageRange(self, value: float):
         self.Write("SOUR:VOLT:RANG " + ('HIGH' if value else 'LOW'))
         if self.HighVoltageRange != value:
-            raise Exception("Error while setting the voltage range")
+            raise Exception(f"Error while setting the voltage range on {self}")
 
     DEFAULT_FORMAT = "{:2.6f}"
     DEFAULT_MAX_VOLTAGE = 8
@@ -29,7 +29,7 @@ class AgilentE3642A(Source):
     def MaxVoltage(self, value: float):
         self.Write(f"SOUR:VOLT:PROT:LEV {str(value)}")
         if self.MaxVoltage != float(self.DEFAULT_FORMAT.format(value)):
-            raise Exception("Error while setting the voltage protection value")
+            raise Exception(f"Error while setting the voltage protection value on {self}")
 
     @property
     def Voltage(self) -> float:
@@ -39,15 +39,15 @@ class AgilentE3642A(Source):
         value = float(value)
 
         if not self.HighVoltageRange and value > AgilentE3642A.LOW_VOLTAGE_RANGE_HIGH_LIMIT:
-            raise Exception('Increase the voltage range to high first')
+            raise Exception(f"Increase the voltage range to high first on {self}")
 
         self.Write("SOUR:VOLT:LEV:IMM:AMPL " + str(value))
         if self.Voltage != float(self.DEFAULT_FORMAT.format(value)):
-            raise Exception("Error while setting the voltage")
+            raise Exception(f"Error while setting the voltage on {self}")
         self.Write("SOUR:VOLT:PROT:CLE")
         self.Write("SOUR:VOLT:PROT:CLE")
         if (bool(int(self.Query("SOUR:VOLT:PROT:TRIP")))):
-            raise Exception("Voltage set is superior or equal to maximum voltage")
+            raise Exception(f"Voltage set is superior or equal to maximum voltage on {self}")
     
     @property
     def MeasuredVoltage(self) -> float:
@@ -69,4 +69,4 @@ class AgilentE3642A(Source):
         value = int(bool(value))
         self.Write("OUTP:STAT " + str(value))
         if self.IsEnabled != value:
-            raise Exception("Error while en/dis-abling source")
+            raise Exception(f"Error while en/dis-abling source on {self}")

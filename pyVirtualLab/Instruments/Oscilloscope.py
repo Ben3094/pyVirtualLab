@@ -27,7 +27,7 @@ class Channel(ABC):
 		value = bool(value)
 		self.Write(self.STATE_COMMAND, str(int(value)))
 		if self.IsEnabled != value:
-			raise Exception(f"Failed to set channel {self.__commandAddress__} state to {value}. Current state: {self.IsEnabled}")
+			raise Exception(f"Failed to set channel {self.__commandAddress__} state to {value} on {self}. Current state: {self.IsEnabled}")
 		return value
 
 	SCALE_COMMAND:str = 'SCAL'
@@ -39,7 +39,7 @@ class Channel(ABC):
 		value = float(value)
 		self.Write(self.SCALE_COMMAND, str(value))
 		if self.Scale != value:
-			raise Exception(f"Failed to set channel {self.__commandAddress__} scale to {value}. Current scale: {self.Scale}")
+			raise Exception(f"Failed to set channel {self.__commandAddress__} scale to {value} on {self}. Current scale: {self.Scale}")
 		return value
 
 	OFFSET_COMMAND:str = 'OFFS'
@@ -51,7 +51,7 @@ class Channel(ABC):
 		value = float(value)
 		self.Write(self.OFFSET_COMMAND, str(value))
 		if self.Offset != value:
-			raise Exception(f"Failed to set channel {self.__commandAddress__} offset to {value}. Current offset: {self.Offset}")
+			raise Exception(f"Failed to set channel {self.__commandAddress__} offset to {value} on {self}. Current offset: {self.Offset}")
 		return value
 
 	@property
@@ -92,7 +92,7 @@ class Oscilloscope(Instrument, ABC):
 		value = float(value)
 		self.Write(self.TIMESCALE_COMMAND, str(value))
 		if self.TimeScale != value:
-			raise Exception(f"Failed to set time scale to {value}. Current time scale: {self.TimeScale}")
+			raise Exception(f"Failed to set time scale to {value} on {self}. Current time scale: {self.TimeScale}")
 		return value
 
 	DELAY_COMMAND:str = None
@@ -112,7 +112,7 @@ class Oscilloscope(Instrument, ABC):
 		value = float(value)
 		self.Write(self.DELAY_COMMAND, str(value))
 		if self.Delay != value:
-			raise Exception(f"Failed to set delay to {value}. Current delay: {self.Delay}")
+			raise Exception(f"Failed to set delay to {value} on {self}. Current delay: {self.Delay}")
 		return value
 	HORIZONTAL_POSITION_COMMAND:str = None
 	@property
@@ -131,7 +131,7 @@ class Oscilloscope(Instrument, ABC):
 		value = float(value)
 		self.Write(self.HORIZONTAL_POSITION_COMMAND, str(value))
 		if self.HorizontalPosition != value:
-			raise Exception(f"Failed to set delay to {value}. Current delay: {self.HorizontalPosition}")
+			raise Exception(f"Failed to set delay to {value} on {self}. Current delay: {self.HorizontalPosition}")
 		return value
 
 	@property

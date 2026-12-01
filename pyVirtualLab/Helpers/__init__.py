@@ -63,7 +63,7 @@ def SetProperty(dataType:type, visaSetCommand:str, check:bool=True, converter:Co
 			if check:
 				sleep(wait)
 				if getattr(args[0], func.__name__) != value:
-					raise Exception(f"Error while setting \"{func.__name__}\"")
+					raise Exception(f"Error while setting \"{func.__name__}\" on {args[0]}")
 			return func(*args, **kwargs)
 		return wrapper
 	return decorator

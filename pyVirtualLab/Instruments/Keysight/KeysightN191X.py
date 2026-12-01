@@ -35,7 +35,7 @@ class CalibrationFactorSetsDict(dict):
 			return dict()
 	def __setitem__(self, _CalibrationFactorSetsDict__key, _CalibrationFactorSetsDict__value: dict[float, float]) -> None:
 		if not _CalibrationFactorSetsDict__key in self:
-			raise Exception("Calibration factor set does not exist")
+			raise Exception(f"Calibration factor set does not exist on {self}")
 		self.__parentN191X__.Write('MEM:TABL:SEL', f"\"{_CalibrationFactorSetsDict__key}\"")
 		self.__parentN191X__.Write('MEM:TABL:FREQ', ','.join([str(key)+'hz' for key in _CalibrationFactorSetsDict__value.keys()]))
 		self.__parentN191X__.Write('MEM:TABL:GAIN', ','.join([str(val) for val in [mean(list(_CalibrationFactorSetsDict__value.values()))] + list(_CalibrationFactorSetsDict__value.values())]))
@@ -73,7 +73,7 @@ class KeysightN191XSensor:
 	def Frequency(self, value: float) -> float:
 		self.__parentKeysightN191X__.Write(f"SENS{self.__address__}:FREQ " + str(value))
 		if self.Frequency != float(self.DEFAULT_FREQUENCY_FORMAT.format(value)):
-			raise Exception("Error while setting the frequency")
+			raise Exception(f"Error while setting the frequency on {self}")
 		return self.Frequency
 
 class SensorWithoutEEPROM(KeysightN191XSensor):
@@ -123,7 +123,7 @@ class SensorWithEEPROM(KeysightN191XSensor):
 		value = bool(value)
 		self.__parentKeysightN191X__.Write(f"SENS{self.__address__}:POW:AC:RANG:AUTO", str(int(value)))
 		if self.IsAutoRangeEnabled != value:
-			raise Exception("Error while setting auto range")
+			raise Exception(f"Error while setting auto range on {self}")
 
 	@property
 	def IsUpperRange(self) -> bool:
@@ -131,12 +131,12 @@ class SensorWithEEPROM(KeysightN191XSensor):
 	@IsUpperRange.setter
 	def IsUpperRange(self, value: bool):
 		if self.IsAutoRangeEnabled:
-			raise Exception("Auto range is enabled")
+			raise Exception(f"Auto range is enabled on {self}")
 		else:
 			value = bool(value)
 			self.__parentKeysightN191X__.Write(f"SENS{self.__address__}:POW:AC:RANG", str(int(value)))
 			if self.IsUpperRange != value:
-				raise Exception("Error while setting range")
+				raise Exception(f"Error while setting range on {self}")
 
 class U2000Sensor(SensorWithEEPROM):
 	def __init__(self, parentKeysightN1913A, address: int):
