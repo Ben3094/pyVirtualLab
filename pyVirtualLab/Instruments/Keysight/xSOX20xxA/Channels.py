@@ -102,14 +102,15 @@ class Channel(Source):
 	MAX_MEASUREMENTS_DISPLAYED = 4
 	def __queryMeasurement__(self, command, args, addToResultsList:bool) -> float:
 		if addToResultsList:
-			measurements = self.__parent__.GetMeasurements()
-			if len(measurements) > Channel.MAX_MEASUREMENTS_DISPLAYED:
+			if len(self.__parent__.__measurements__) >= Channel.MAX_MEASUREMENTS_DISPLAYED:
 				raise Exception("No more measurement slots available")
 			if (not ((command, args) in self.__parent__.__measurements__)):
 				self.__parent__.Write(command, args)
 				measurements = self.__parent__.GetMeasurements()
-				self.__parent__.__measurements__[(command, args)] = measurements[0].Name
-			return next(measurement for measurement in measurements if measurement.Name == self.__parent__.__measurements__[(command, args)]).Value
+				self.__parent__.__measurements__[(command, args)] = next(reversed(measurements), None)
+			measurements = self.__parent__.GetMeasurements()
+			measurements = self.__parent__.GetMeasurements() # TODO: Remove this line when Wait command is corrected
+			return measurements[next(measurement for measurement in measurements if measurement == self.__parent__.__measurements__[(command, args)])]
 		else:
 			return float(self.__parent__.Query(command, args))
 	

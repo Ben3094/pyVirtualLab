@@ -329,7 +329,7 @@ class N678XA(Output):
 	def EmulatedSource(self):
 		return EmulatedSource(self.__parent__.Query('SOUR:EMUL', f"(@{self.Address})"))
 	@EmulatedSource.setter
-	def EmulatedSource(self, value):
+	def EmulatedSource(self, value:EmulatedSource):
 		value = EmulatedSource(value)
 		if value in self.AVAILABLED_EMULATED_SOURCES:
 			self.__parent__.Write('SOUR:EMUL', f"{value.value}, (@{self.Address})")
@@ -338,6 +338,22 @@ class N678XA(Output):
 			return value
 		else:
 			raise Exception(f"{value} not available for {self.__name__}")
+	def HelpChangeEmulatedSource(self, value:EmulatedSource):
+		savedElectricalValue:float = None
+		savedPrimaryMode = self.PrimaryMode
+		match savedPrimaryMode:
+			case PrimaryModes.Current:
+				savedElectricalValue = self.Current
+			case PrimaryModes.Voltage:
+				savedElectricalValue = self.Voltage
+		self.EmulatedSource = EmulatedSource(value)
+		self.PrimaryMode = savedPrimaryMode
+		match savedPrimaryMode:
+			case PrimaryModes.Current:
+				self.Current = savedElectricalValue
+			case PrimaryModes.Voltage:
+				self.Voltage = savedElectricalValue
+
 	
 	@property
 	def IsLimitsCoupled(self) -> bool:
@@ -379,12 +395,11 @@ class N678XA(Output):
 		def setVoltagePrimary():
 			self.__parent__.Write('SOUR:FUNC', f"{PrimaryModes.Voltage.value if value else PrimaryModes.Current.value}, (@{self.Address})")
 
-		value = bool(value)
 		if not self.EmulatedSource in N678XA.ALLOWED_EMULATION_IN_PRIORITY_MODE:
 			raise Exception(f"Setting voltage/current priority is not allowed in {self.EmulatedSource.value} emulation")
 		else:
 			value =  bool(value)
-			coupledLimitsStateRetaining = (self.EmulatedSource == EmulatedSource.Unipolar) or (self.EmulatedSource == EmulatedSource.UnipolarWithLoad) or (self.EmulatedSource == EmulatedSource.BipolarWithLoad)
+			coupledLimitsStateRetaining = (self.EmulatedSource == EmulatedSource.UnipolarWithLoad) or (self.EmulatedSource == EmulatedSource.BipolarWithLoad)
 			(retainCoupledLimitsState(setVoltagePrimary) if coupledLimitsStateRetaining else setVoltagePrimary)()
 			if self.IsVoltagePrimary != value:
 				raise Exception("Error while setting the voltage/current priority")
