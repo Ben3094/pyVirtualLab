@@ -1,4 +1,5 @@
 from aenum import Enum
+from .RunState import RunState
 
 class Source():
 	TYPE_COMMAND_HEADER = None
@@ -59,6 +60,8 @@ class Channel(Source):
 		return value
 
 	def GetWaveform(self) -> dict[float, float]:
+		savedRunState = self.__parent__.RunState
+		self.__parent__.RunState = RunState.Stop
 		self.__parent__.Write("WAV:SOUR", self.__commandAddress__)
 		self.__parent__.Write("WAV:BYT LSBF")
 		self.__parent__.Write("WAV:FORM WORD")
@@ -67,13 +70,14 @@ class Channel(Source):
 		xIncrement = float(self.__parent__.Query("WAV:XINC"))
 		xOrigin = float(self.__parent__.Query("WAV:XOR"))
 		savedTimeout = self.__parent__.Timeout
-		self.__parent__.Timeout = 200000
+		self.__parent__.Timeout = 20000
 		data = self.__parent__.__resource__.query_binary_values("WAV:DATA?", datatype='h', is_big_endian=False)
 		data = [yIncrement * float(result) + yOrigin for result in data]
 		abscissae = range(0, len(data))
 		abscissae = [xIncrement * float(abscissa) + xOrigin for abscissa in abscissae]
 		data = dict(zip(abscissae, data))
 		self.__parent__.Timeout = savedTimeout
+		self.__parent__.RunState = savedRunState
 		return data
 	
 	@property

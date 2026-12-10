@@ -4,13 +4,9 @@ from aenum import Enum
 from .Functions import Function, FUNCTIONS_NAMES
 from .Channels import AuxSource, LineSource, Channel, AnalogChannel, DigitalChannel, WaveformMemoryChannel, AuxSource, LineSource
 from .Triggers import Trigger, TRIGGERS_NAMES
+from .RunState import RunState
 import re
 from time import time, sleep
-	
-class RunState(Enum):
-	Stop = 0
-	Single = 1
-	Run = 2
 
 class AcquiringTypes(Enum):
 	Normal = 'NORM'
