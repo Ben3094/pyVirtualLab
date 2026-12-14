@@ -67,14 +67,16 @@ class Channel(Source):
 		self.__parent__.Write("WAV:FORM WORD")
 		yIncrement = float(self.__parent__.Query("WAV:YINC"))
 		yOrigin = float(self.__parent__.Query("WAV:YOR"))
+		yReference = float(self.__parent__.Query("WAV:YREF"))
 		xIncrement = float(self.__parent__.Query("WAV:XINC"))
 		xOrigin = float(self.__parent__.Query("WAV:XOR"))
+		xReference = float(self.__parent__.Query("WAV:XREF"))
 		savedTimeout = self.__parent__.Timeout
 		self.__parent__.Timeout = 20000
 		data = self.__parent__.__resource__.query_binary_values("WAV:DATA?", datatype='h', is_big_endian=False)
-		data = [yIncrement * float(result) + yOrigin for result in data]
+		data = [yIncrement * (float(result) + yReference) + yOrigin for result in data]
 		abscissae = range(0, len(data))
-		abscissae = [xIncrement * float(abscissa) + xOrigin for abscissa in abscissae]
+		abscissae = [xIncrement * (float(abscissa) - xReference) + xOrigin for abscissa in abscissae]
 		data = dict(zip(abscissae, data))
 		self.__parent__.Timeout = savedTimeout
 		self.__parent__.RunState = savedRunState
