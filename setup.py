@@ -11,11 +11,7 @@ with open("tests_requirements.txt", "r", encoding="utf-16") as fh:
 
 setup(
     name='pyVirtualLab',
-<<<<<<< HEAD
-    version='0.2.124',
-=======
-    version='0.2.120',
->>>>>>> b74d46a663aad4e9c7163938bfbf70aa5f6e11e3
+    version='0.2.125',
     author='Benjamin SAGGIN',
     description='An abstraction library for laboratory instruments',
     long_description=long_description,
