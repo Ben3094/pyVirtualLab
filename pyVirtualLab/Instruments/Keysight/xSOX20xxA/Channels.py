@@ -65,6 +65,7 @@ class Channel(Source):
 		self.__parent__.Write("WAV:SOUR", self.__commandAddress__)
 		self.__parent__.Write("WAV:BYT LSBF")
 		self.__parent__.Write("WAV:FORM WORD")
+		self.__parent__.Write("WAV:UNS ON")
 		yIncrement = float(self.__parent__.Query("WAV:YINC"))
 		yOrigin = float(self.__parent__.Query("WAV:YOR"))
 		yReference = float(self.__parent__.Query("WAV:YREF"))
@@ -73,7 +74,7 @@ class Channel(Source):
 		xReference = float(self.__parent__.Query("WAV:XREF"))
 		savedTimeout = self.__parent__.Timeout
 		self.__parent__.Timeout = 20000
-		data = self.__parent__.__resource__.query_binary_values("WAV:DATA?", datatype='h', is_big_endian=False)
+		data = self.__parent__.__resource__.query_binary_values("WAV:DATA?", datatype='H', is_big_endian=False)
 		data = [yIncrement * (float(result) - yReference) + yOrigin for result in data]
 		abscissae = range(0, len(data))
 		abscissae = [xIncrement * (float(abscissa) - xReference) + xOrigin for abscissa in abscissae]
